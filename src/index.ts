@@ -2,8 +2,12 @@ import express, { Request, Response } from "express";
 import bodyParser from "body-parser";
 import AWS from "aws-sdk";
 import dotenv from "dotenv";
+import { drizzle } from "drizzle-orm/node-postgres";
+import { notifications } from "./db";
 
 dotenv.config();
+
+const db = drizzle(process.env.DATABASE_URL!);
 
 const app = express();
 app.use(bodyParser.json());
@@ -26,6 +30,16 @@ app.post("/send", async (req: Request, res: Response): Promise<void> => {
       res.status(400).json({ error: "channel, to, and template are required" });
       return; // ✅ Explicit return
     }
+
+    const [newNotification] = await db
+      .insert(notifications)
+      .values({
+        channel,
+        to,
+        template,
+        templateData: JSON.stringify(template_data),
+      })
+      .returning();
 
     const payload = {
       channel, // 'sms' | 'email'

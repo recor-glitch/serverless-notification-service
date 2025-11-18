@@ -116,7 +116,11 @@ export class ProductionStack extends Stack {
         },
       },
       environment: {
-        // TODO: Add environment variables
+        TWILIO_ACCOUNT_SID: "AC580d6c3df93bc4cadc092693aea6cbc2",
+        TWILIO_AUTH_TOKEN: "d6212cdbcbd164060f13eef61b0af92c",
+        TWILIO_FROM_NUMBER: "+16812573337",
+        SENDGRID_API_KEY:
+          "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",
         EMAIL_FROM: "rishisarmah4@example.com",
         DATABASE_URL: `postgresql://postgres:,mK8CwKW_,EXAnqVuHOBN.^iELaOYY@${rdsInstance.dbInstanceEndpointAddress}:5432/postgres`,
         NODE_ENV: "prod",
